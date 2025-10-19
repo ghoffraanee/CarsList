@@ -1,0 +1,54 @@
+<div class="" container>
+    <div>
+        <h2>Ajouter une voiture</h2>
+    </div>
+    <form action="">
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label for="">  Num matricule</label>
+            <input type="number" [(ngModel)]="newVoiture.codea" name="code" class="form-control">
+        </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label for="">type</label>
+            <input type="text" [(ngModel)]="newVoiture.libelle" name="libelle" class="form-control">
+        </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>catégorie</label>
+            <select class="form-control form-control-lg" id="codec" name="codec" [(ngModel)]="newCodec">
+                <option *ngFor="let cat of categories" [value]="cat.codec">
+                  {{ cat.nomCat }}
+                </option>
+              </select>
+    
+        </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label for="">prix</label>
+            <input type="number" [(ngModel)]="newVoiture.prix" name="prix" class="form-control">
+        </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label for="">quantité</label>
+            <input type="number" [(ngModel)]="newVoiture.qte" name="quantité" class="form-control">
+        </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label for="">date creation</label>
+            <input type="date" [(ngModel)]="newVoiture.dateAjout" name="dateAjout" class="form-control">
+        </div>
+
+        <div class="mt-2">
+            <button type="submit" (click)="addVoiture()" class="btn btn-success">Ajouter</button>
+
+        </div>
+        <div class="mt-5">
+            <app-voiture></app-voiture>
+        </div>
+
+
+    </form>
+
+</div>
+

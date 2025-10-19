@@ -1,0 +1,44 @@
+<div class="container">
+    <div>
+        <h2>Modifier une voiture</h2>
+    </div>
+    <form>
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>Num Matricule</label>
+            <input type="text" [(ngModel)]="voitureCourant.codea" name="codea" class="form-control">
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Type</label><input type="text" [(ngModel)]="voitureCourant.libelle" name="libelle"
+                class="form-control">
+        </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>catégorie</label>
+            <select class="form-control form-control-lg" id="codec" name="codec" [(ngModel)]="codecModifie">
+                <option *ngFor="let category of categories" [value]=" category.codec">
+                    {{ category.nomCat}}
+                </option>
+            </select>
+        </div>
+            <div class="col-sm-2 col-md-2 col-lg-2">
+                <label>Prix</label>
+                <input type="number" [(ngModel)]="voitureCourant.prix" name="prix" class="form-control">
+            </div>
+            <div class="col-sm-2 col-md-2 col-lg-2">
+                <label>Quantité</label>
+                <input type="number" [(ngModel)]="voitureCourant.qte" name="qte" class="form-control">
+            </div>
+            <div class="col-sm-4 col-md-4 col-lg-4">
+                <label>Date d'ajout</label>
+                <input type="date" [ngModel]="voitureCourant.dateAjout | date:
+    'yyyy-MM-dd'" (ngModelChange)="voitureCourant.dateAjout= $event" name="dateAjout" class="form-control">
+            </div>
+            <div class="mt-2">
+                <button type="submit" (click)="modifVoiture()" class="btn
+    btn-success">Modifer</button>
+            </div>
+            <div class="mt-5">
+                <app-voiture></app-voiture>
+            </div>
+    </form>
+</div>

@@ -1,0 +1,39 @@
+<div class="container">
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <h1>Liste des voitures</h1>
+            <table width="100%">
+                <thead>
+                    <tr>
+                        <th>Num Matricule</th>
+                        <th>Type</th>
+                        <th>catégorie</th>
+                        <th>Prix</th>
+                        <th>Quantité</th>
+                        <th>Date d'ajout</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody *ngFor="let art of tab_art">
+                    <tr>
+                        <td>{{art.codea}}</td>
+                        <td>{{art.libelle | uppercase}}</td>
+                        <td>{{art.categ.nomCat}}</td>
+                        <td>{{art.prix | number : '1.3'}}</td>
+                        <td>{{art.qte}}</td>
+                        <td>{{art.dateAjout | date:'dd/MM/yyyy'}}</td>
+
+                        <td width="300">
+                            <button> <img src="/assets/img/edit.png" alt="image"
+                                    [routerLink]="['/update-voiture', art.codea]">
+                            </button>
+                            <a class="btn btn-danger" (click)="suppVoiture(art)"><img src="/assets/img/delete.png"
+                                    alt="image"></a>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
